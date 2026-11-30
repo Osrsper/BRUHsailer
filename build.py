@@ -1047,6 +1047,7 @@ def render_seo_head(data, last_updated_date):
     def e(s):
         return html_lib.escape(s, quote=True)
 
+    og_image = f'{SITE_URL}assets/og-image.png'
     return '\n'.join([
         f'<meta name="description" content="{e(desc)}" />',
         f'<link rel="canonical" href="{e(SITE_URL)}" />',
@@ -1056,9 +1057,14 @@ def render_seo_head(data, last_updated_date):
         f'<meta property="og:description" content="{e(desc)}" />',
         f'<meta property="og:url" content="{e(SITE_URL)}" />',
         '<meta property="og:site_name" content="BRUHsailer" />',
-        '<meta name="twitter:card" content="summary" />',
+        f'<meta property="og:image" content="{e(og_image)}" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        f'<meta property="og:image:alt" content="{e("BRUHsailer, Interactive OSRS Ironman Guide")}" />',
+        '<meta name="twitter:card" content="summary_large_image" />',
         f'<meta name="twitter:title" content="{e(title)}" />',
         f'<meta name="twitter:description" content="{e(desc)}" />',
+        f'<meta name="twitter:image" content="{e(og_image)}" />',
         '<script type="application/ld+json">'
         + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>',
     ])
