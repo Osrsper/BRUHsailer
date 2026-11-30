@@ -8,12 +8,14 @@
   <link rel="icon" href="/BRUHsailer/assets/icon.svg" type="image/svg+xml" />
   <link rel="icon" href="/BRUHsailer/assets/icon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="/BRUHsailer/assets/apple-touch-icon.png" />
-  <meta name="description" content="Interactive, checkable version of the BRUHsailer Old School RuneScape Ironman efficiency guide by So Iron BRUH &amp; ParasailerOSRS: 226 steps across 3 chapters with progress tracking, search and highlights." />
+  <link rel="manifest" href="/BRUHsailer/assets/site.webmanifest" />
+  <meta name="theme-color" content="#1a1106" />
+  <meta name="description" content="Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman guide by So Iron BRUH &amp; ParasailerOSRS, with saved progress, search and highlights." />
 <link rel="canonical" href="https://osrsper.github.io/BRUHsailer/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="BRUHsailer – Interactive OSRS Ironman Guide" />
-<meta property="og:description" content="Interactive, checkable version of the BRUHsailer Old School RuneScape Ironman efficiency guide by So Iron BRUH &amp; ParasailerOSRS: 226 steps across 3 chapters with progress tracking, search and highlights." />
+<meta property="og:description" content="Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman guide by So Iron BRUH &amp; ParasailerOSRS, with saved progress, search and highlights." />
 <meta property="og:url" content="https://osrsper.github.io/BRUHsailer/" />
 <meta property="og:site_name" content="BRUHsailer" />
 <meta property="og:image" content="https://osrsper.github.io/BRUHsailer/assets/og-image.png" />
@@ -22,9 +24,9 @@
 <meta property="og:image:alt" content="BRUHsailer, Interactive OSRS Ironman Guide" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="BRUHsailer – Interactive OSRS Ironman Guide" />
-<meta name="twitter:description" content="Interactive, checkable version of the BRUHsailer Old School RuneScape Ironman efficiency guide by So Iron BRUH &amp; ParasailerOSRS: 226 steps across 3 chapters with progress tracking, search and highlights." />
+<meta name="twitter:description" content="Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman guide by So Iron BRUH &amp; ParasailerOSRS, with saved progress, search and highlights." />
 <meta name="twitter:image" content="https://osrsper.github.io/BRUHsailer/assets/og-image.png" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BRUHsailer – Interactive OSRS Ironman Guide", "description": "Interactive, checkable version of the BRUHsailer Old School RuneScape Ironman efficiency guide by So Iron BRUH & ParasailerOSRS: 226 steps across 3 chapters with progress tracking, search and highlights.", "url": "https://osrsper.github.io/BRUHsailer/", "inLanguage": "en", "about": {"@type": "VideoGame", "name": "Old School RuneScape"}, "author": [{"@type": "Person", "name": "So Iron BRUH"}, {"@type": "Person", "name": "ParasailerOSRS"}], "dateModified": "2026-11-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "BRUHsailer – Interactive OSRS Ironman Guide", "description": "Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman guide by So Iron BRUH & ParasailerOSRS, with saved progress, search and highlights.", "url": "https://osrsper.github.io/BRUHsailer/", "inLanguage": "en", "about": {"@type": "VideoGame", "name": "Old School RuneScape"}, "author": [{"@type": "Person", "name": "So Iron BRUH"}, {"@type": "Person", "name": "ParasailerOSRS"}], "dateModified": "2026-11-20"}</script>
 <meta name="guide-content-hash" content="93c4765c460296d8" />
   <!-- Google Search Console ownership verification (do not remove) -->
   <meta name="google-site-verification" content="vxm6hSVASZsaIT_uzMAUSlUfQtbgYeScVgXVWjeLTCI" />
@@ -32,6 +34,7 @@
        shown fully expanded for visitors without it). -->
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     /* ─── Variables ─── */
@@ -61,7 +64,10 @@
 
     /* ─── Reset ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: calc(16px * var(--ui-scale)); }
+    html { font-size: calc(16px * var(--ui-scale)); }
+    /* Smooth scrolling only with JavaScript: without it, a long smooth scroll
+       to a step link (#2-50) ends in the wrong place once the web fonts load. */
+    html.js { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
