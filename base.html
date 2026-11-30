@@ -92,6 +92,15 @@
       letter-spacing: 0.02em;
     }
     .header-title span { color: var(--gold-dim); }
+    .header-title h1 .h1-sub {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-shadow: none;
+    }
     .last-updated {
       margin-top: 4px;
       font-size: 0.78rem;
@@ -440,6 +449,8 @@
       margin-bottom: 10px;
       transition: border-color 0.2s, background 0.2s;
       overflow: hidden;
+      /* Step links (#1-1) land below the sticky header */
+      scroll-margin-top: calc(var(--header-h, 120px) + 12px);
     }
     .step-card:hover { border-color: var(--border-gold); }
     .step-card.completed {
@@ -579,6 +590,120 @@
       transition: color 0.15s;
     }
     .step-highlight-btn:hover, .step-card.highlighted .step-highlight-btn { color: var(--gold); }
+
+    /* Copy-link btn (copies https://osrsper.github.io/BRUHsailer/#<step id>) */
+    .step-link-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+    .step-link-btn:hover { color: var(--gold); }
+    .step-link-btn.copied { color: var(--green); }
+    .step-link-btn.copied::after {
+      content: 'Copied';
+      position: absolute;
+      right: calc(100% + 4px);
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--green-dim);
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Screen-reader-only text (e.g. the "link copied" announcement) */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ─── Intro (about the guide), closed by default ─── */
+    .intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      transition: border-color 0.15s;
+    }
+    .intro[open], .intro:hover { border-color: var(--border-gold); }
+    .intro summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .intro summary::-webkit-details-marker { display: none; }
+    .intro summary:hover { color: var(--gold-light); }
+    .intro-chevron {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--gold-dim);
+      transition: transform 0.2s;
+    }
+    .intro[open] .intro-chevron { transform: rotate(180deg); }
+    .intro-body {
+      padding: 4px 18px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .intro-body h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin: 14px 0 4px;
+    }
+    .intro-body p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .intro-body strong { color: var(--text); font-weight: 600; }
+    .intro-body kbd {
+      font-family: inherit;
+      font-size: 0.85em;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      border-radius: 3px;
+      padding: 0 5px;
+    }
+    .intro-body a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-gold);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .intro-body a:hover { color: var(--gold-light); border-color: var(--gold); }
 
     /* ─── Decorative corner ─── */
     header::before, header::after {
@@ -1034,6 +1159,7 @@
       .header-actions, .header-icons { display: contents; }
       .header-title { grid-row: 1; grid-column: 1; min-width: 0; }
       .header-title h1 { font-size: 1.35rem; }
+      .header-title h1 .h1-sub { margin-top: 4px; font-size: 0.6rem; letter-spacing: 0.06em; }
       .header-title .header-authors { display: none; }
       .header-title .last-updated { margin-top: 2px; font-size: 0.72rem; }
       #sectionsBtn  { grid-row: 1; grid-column: 2; }
@@ -1083,6 +1209,7 @@
       .step-body { padding: 0 12px 14px 14px; }
       .step-body ul.main-steps { padding-left: 16px; }
       .chapter-summary { padding: 16px 14px; }
+      .intro-body { padding: 4px 14px 12px; }
     }
   </style>
 </head>
@@ -1092,7 +1219,7 @@
 <header>
   <div class="header-inner">
     <div class="header-title">
-      <h1>⚔ BRUHsailer</h1>
+      <h1>⚔ BRUHsailer <span class="h1-sub">Interactive OSRS Ironman Guide</span></h1>
       <p class="header-authors">Ironman guide by <span>So Iron BRUH</span> &amp; <span>ParasailerOSRS</span></p>
       <p class="last-updated">Guide last updated: <time>__LAST_UPDATED__</time></p>
     </div>
@@ -1161,6 +1288,32 @@
 
   <!-- Main -->
   <main>
+    <details class="intro">
+      <summary>About BRUHsailer &amp; this site <span class="intro-chevron" aria-hidden="true">▼</span></summary>
+      <div class="intro-body">
+        <h2>What is BRUHsailer?</h2>
+        <p>BRUHsailer is an efficient Ironman route guide for Old School RuneScape, written by
+          <strong>So Iron BRUH</strong> and <strong>ParasailerOSRS</strong>. The route is laid out
+          as numbered steps, grouped into chapters and sections.</p>
+        <h2>How to use this interactive guide</h2>
+        <p>Tick off each step as you complete it. Your progress is saved in this browser, so you
+          can close the page and pick up where you left off; <strong>Jump to Last</strong> takes you
+          straight to your next step. Search every step (press <kbd>/</kbd>), filter by completed or
+          incomplete steps, star steps to highlight them and collapse sections you have finished.
+          The link icon on a step copies a link to it, and “Report it” under a step lets you flag
+          anything unclear. The menu lets you change the text size and show bullets per sentence or
+          per paragraph. Each chapter ends with a summary of your stats at that point, plus a button
+          to mark the whole chapter complete if you are coming from an older version of the guide.</p>
+        <h2>Always up to date</h2>
+        <p>This site checks the official
+          <a href="https://docs.google.com/document/d/1CBkFM70SnrW4hJXvHM2F1fYCuBF_fRnEXnTYgRnRkAE/" target="_blank" rel="noopener">BRUHsailer Google Docs</a>
+          every hour and rebuilds itself when they change. See also the
+          <a href="https://oldschool.runescape.wiki/w/Guide:BRUHsailer" target="_blank" rel="noopener">BRUHsailer guide on the OSRS Wiki</a>.</p>
+        <h2>Credits</h2>
+        <p>Guide by So Iron BRUH and ParasailerOSRS. Original web adaptation by Kyzn (kyyznn),
+          improved by osrsper.</p>
+      </div>
+    </details>
     <div class="filter-bar">
       <button class="filter-btn active" data-filter="all">All <span class="filter-count" id="countAll"></span></button>
       <button class="filter-btn" data-filter="incomplete">Incomplete <span class="filter-count" id="countIncomplete"></span></button>
@@ -1168,6 +1321,7 @@
     </div>
     <div id="searchBanner" class="search-banner" style="display:none"></div>
     <div id="guideContent"><!--PRERENDERED_GUIDE--></div>
+    <div id="copyStatus" class="sr-only" role="status" aria-live="polite"></div>
   </main>
 </div>
 
@@ -1374,6 +1528,7 @@ function stepCard(step, { open, titleHTML, contentHTML }) {
     (completed.has(step.key)    ? ' completed'   : '') +
     (highlighted.has(step.key)  ? ' highlighted' : '');
   card.dataset.key = step.key;
+  card.id = step.id;   // anchor for step links (#1-1)
   const done = completed.has(step.key);
   const starred = highlighted.has(step.key);
   card.innerHTML = `
@@ -1384,6 +1539,8 @@ function stepCard(step, { open, titleHTML, contentHTML }) {
       <button class="step-title-btn" type="button" aria-expanded="${!!open}">
         <span class="step-summary">${titleHTML}</span>
       </button>
+      <button class="step-link-btn" type="button" title="Copy link to this step"
+              aria-label="Copy link to step ${step.id}">${LINK_ICON}</button>
       <button class="step-highlight-btn" type="button" aria-pressed="${starred}"
               title="Highlight step" aria-label="Highlight step ${step.id}">★</button>
       <span class="step-chevron" aria-hidden="true">▼</span>
@@ -1547,6 +1704,14 @@ guideContent.addEventListener('click', e => {
     return;
   }
 
+  // Copy link: must not tick, expand or collapse the step.
+  const linkBtn = e.target.closest('.step-link-btn');
+  if (linkBtn) {
+    e.stopPropagation();
+    copyStepLink(linkBtn, card.id);
+    return;
+  }
+
   // Header click: expand/collapse. Search results are always shown expanded,
   // so only remember the state for the normal guide view.
   if (e.target.closest('.step-header')) {
@@ -1571,15 +1736,9 @@ guideContent.addEventListener('keydown', e => {
 });
 
 // ─── Button handlers ──────────────────────────────────────────
-// "Jump to Last": go to the first step after the last completed one (or the
-// very first step if nothing is ticked yet), making sure it is visible.
-function jumpToNext() {
-  closeDrawer();
-  let lastIdx = -1;
-  ALL_STEPS.forEach((st, i) => { if (completed.has(st.key)) lastIdx = i; });
-  const target = ALL_STEPS[lastIdx + 1];
-  if (!target) return;   // everything is complete
-
+// Show a step: clear the search and any filter that hides it, open its
+// section and the step itself, then scroll to it.
+function revealStep(target, scrollOptions) {
   resetSearch();
   if (!matchesFilter(target)) setFilter('all');
   const sec = SECTION_OF_STEP.get(target.key);
@@ -1590,7 +1749,18 @@ function jumpToNext() {
   openSteps.add(target.key);
   renderGuide();
   const card = guideContent.querySelector(`.step-card[data-key="${target.key}"]`);
-  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (card) card.scrollIntoView(scrollOptions);
+}
+
+// "Jump to Last": go to the first step after the last completed one (or the
+// very first step if nothing is ticked yet), making sure it is visible.
+function jumpToNext() {
+  closeDrawer();
+  let lastIdx = -1;
+  ALL_STEPS.forEach((st, i) => { if (completed.has(st.key)) lastIdx = i; });
+  const target = ALL_STEPS[lastIdx + 1];
+  if (!target) return;   // everything is complete
+  revealStep(target, { behavior: 'smooth', block: 'center' });
 }
 document.getElementById('jumpBtn').addEventListener('click', jumpToNext);
 document.getElementById('jumpBtnMobile').addEventListener('click', jumpToNext);
@@ -1913,9 +2083,90 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// ─── Step links ───────────────────────────────────────────────
+// Every step can be shared as https://osrsper.github.io/BRUHsailer/#<step id>
+// (e.g. #2-14). Opening such a link shows that step.
+const SITE_URL = 'https://osrsper.github.io/BRUHsailer/';
+const STEP_BY_ID = new Map(ALL_STEPS.map(st => [st.id, st]));
+const LINK_ICON = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" ' +
+  'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+  '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>' +
+  '<path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+const copyStatus = document.getElementById('copyStatus');
+
+// Fallback for browsers without the async clipboard API (or when it's blocked).
+function copyWithTextarea(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { /* unsupported */ }
+  ta.remove();
+  return ok;
+}
+
+async function copyStepLink(btn, stepId) {
+  const url = SITE_URL + '#' + stepId;
+  let ok;
+  try {
+    await navigator.clipboard.writeText(url);
+    ok = true;
+  } catch (e) {
+    ok = copyWithTextarea(url);
+    btn.focus({ preventScroll: true });   // the textarea took focus
+  }
+  if (!ok) {
+    window.prompt('Copy this link to the step:', url);
+    return;
+  }
+  btn.classList.add('copied');
+  copyStatus.textContent = `Link to step ${stepId} copied`;
+  clearTimeout(btn.copiedTimer);
+  btn.copiedTimer = setTimeout(() => {
+    btn.classList.remove('copied');
+    copyStatus.textContent = '';
+  }, 1500);
+}
+
+function stepFromHash() {
+  try {
+    return STEP_BY_ID.get(decodeURIComponent(location.hash.slice(1))) || null;
+  } catch (e) {
+    return null;   // malformed %-escape
+  }
+}
+window.addEventListener('hashchange', () => {
+  const step = stepFromHash();
+  if (!step) return;   // e.g. a sidebar section link: the browser handles those
+  closeDrawer();
+  revealStep(step, { behavior: 'smooth', block: 'start' });
+});
+
 // ─── Init ─────────────────────────────────────────────────────
 setBulletMode(bulletMode);
 render();
+
+// Opened from a step link: show that step. A reload or back/forward keeps
+// the browser's own scroll position instead.
+(function openLinkedStep() {
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) return;
+  const step = stepFromHash();
+  if (!step) return;
+  revealStep(step, { behavior: 'instant', block: 'start' });
+  // Web fonts can finish loading afterwards and move the step; put it back
+  // in place unless the visitor has scrolled in the meantime.
+  const y = window.scrollY;
+  if (document.fonts) document.fonts.ready.then(() => {
+    const card = document.getElementById(step.id);
+    if (card && Math.abs(window.scrollY - y) < 2) {
+      card.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  });
+})();
 
 </script>
 

@@ -1011,7 +1011,8 @@ def render_prerendered_guide(data, eoc_html_by_chapter):
                      f'<span>{html_lib.escape(sec["name"])}</span></h3>')
             p.append('<div class="section-body open">')
             for st in sec['steps']:
-                p.append(f'<div class="step-card open" data-key="{st["key"]}">'
+                # id="1-1" makes step links (#1-1) work without JavaScript too.
+                p.append(f'<div class="step-card open" id="{st["id"]}" data-key="{st["key"]}">'
                          f'<div class="step-header"><span class="step-num">#{st["id"]}</span>'
                          f'<h4 class="step-summary">{st["title"]}</h4></div>'
                          f'<div class="step-body">{st["content"]}</div></div>')
