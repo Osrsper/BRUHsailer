@@ -59,10 +59,18 @@ jobs:
         run: python build.py
 
       - name: Commit refreshed docx and index.html if changed
+        id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source/ index.html
+          # The docx files change on every run, so check the page on its own
+          # too: the IndexNow ping below only fires when the page changed.
+          if git diff --staged --quiet -- index.html; then
+            echo "index_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "index_changed=true" >> "$GITHUB_OUTPUT"
+          fi
           if git diff --staged --quiet; then
             echo "No content changes since last run."
           else
@@ -89,6 +97,8 @@ jobs:
           mkdir -p _site
           cp index.html sitemap.xml _site/
           cp -r assets _site/
+          # IndexNow key file, served at /BRUHsailer/<key>.txt (the site root)
+          cp indexnow-key/*.txt _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -111,3 +121,22 @@ jobs:
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # Tell IndexNow-enabled search engines (Bing, Yandex, ...) the page
+      # changed, so it is recrawled sooner. Only after a successful deploy, and
+      # only when index.html changed or the site itself was pushed. The key is
+      # public by design (it is served at keyLocation). Never fails the run.
+      - name: Ping IndexNow
+        if: >-
+          (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success')
+          && (steps.commit.outputs.index_changed == 'true' || github.event_name == 'push')
+        continue-on-error: true
+        run: |
+          KEY=$(cat indexnow-key/*.txt)
+          BODY=$(printf '{"host":"osrsper.github.io","key":"%s","keyLocation":"https://osrsper.github.io/BRUHsailer/%s.txt","urlList":["https://osrsper.github.io/BRUHsailer/"]}' "$KEY" "$KEY")
+          echo "POST https://api.indexnow.org/indexnow $BODY"
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$BODY") || true
+          echo "IndexNow responded with HTTP ${STATUS:-none}"
