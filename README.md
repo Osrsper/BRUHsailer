@@ -1,4 +1,11 @@
-# BRUHsailer interactive guide — repo setup
+# BRUHsailer – Interactive OSRS Ironman Guide
+
+**Live site: https://osrsper.github.io/BRUHsailer/**
+
+An interactive, checkable version of the BRUHsailer Old School RuneScape (OSRS)
+Ironman guide by So Iron BRUH & ParasailerOSRS: tick off steps with your
+progress saved in the browser, search and highlight steps, and share links to
+individual steps. Original web adaptation by Kyzn (kyyznn), improved by osrsper.
 
 This repo hosts the interactive BRUHsailer guide and rebuilds it automatically
 **every hour** by polling the live Google Docs for changes. No manual export
@@ -23,6 +30,8 @@ End-to-end lag between editing a Google Doc and the site catching up: at most
 ```
 .
 ├── .github/workflows/rebuild.yml   # GitHub Actions workflow
+├── assets/                         # favicon, icons, social preview image, web manifest
+├── indexnow-key/                   # IndexNow key file (deployed to the site root)
 ├── source/
 │   ├── Chapter1.docx               # cached copies, refreshed hourly
 │   ├── Chapter2.docx               #   from the configured Google Doc IDs

@@ -1026,11 +1026,11 @@ def render_prerendered_guide(data, eoc_html_by_chapter):
 def render_seo_head(data, last_updated_date):
     """Meta description, canonical URL, social preview tags and structured
     data for search engines."""
-    n_steps = sum(len(sec['steps']) for ch in data for sec in ch['sections'])
     title = 'BRUHsailer – Interactive OSRS Ironman Guide'
-    desc = (f'Interactive, checkable version of the BRUHsailer Old School RuneScape '
-            f'Ironman efficiency guide by So Iron BRUH & ParasailerOSRS: {n_steps} steps '
-            f'across {len(data)} chapters with progress tracking, search and highlights.')
+    # Kept under ~155 characters so Google shows it in full in search results.
+    desc = ('Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman '
+            'guide by So Iron BRUH & ParasailerOSRS, with saved progress, search '
+            'and highlights.')
     ld = {
         '@context': 'https://schema.org',
         '@type': 'WebPage',

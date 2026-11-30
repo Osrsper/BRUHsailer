@@ -1,0 +1,16 @@
+{
+  "name": "BRUHsailer – Interactive OSRS Ironman Guide",
+  "short_name": "BRUHsailer",
+  "description": "Interactive, checkable BRUHsailer Old School RuneScape (OSRS) Ironman guide by So Iron BRUH & ParasailerOSRS, with saved progress, search and highlights.",
+  "lang": "en",
+  "start_url": "/BRUHsailer/",
+  "scope": "/BRUHsailer/",
+  "display": "browser",
+  "background_color": "#0e0b06",
+  "theme_color": "#1a1106",
+  "icons": [
+    { "src": "/BRUHsailer/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/BRUHsailer/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/BRUHsailer/assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
