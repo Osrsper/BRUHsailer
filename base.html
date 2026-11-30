@@ -47,7 +47,10 @@
 
     /* ─── Reset ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: calc(16px * var(--ui-scale)); }
+    html { font-size: calc(16px * var(--ui-scale)); }
+    /* Smooth scrolling only with JavaScript: without it, a long smooth scroll
+       to a step link (#2-50) ends in the wrong place once the web fonts load. */
+    html.js { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
